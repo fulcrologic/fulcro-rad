@@ -205,4 +205,4 @@ Requires that the incoming keyword already have a namespace.
      (let [nspc         (if (:ns &env) (-> &env :ns :name str) (name (ns-name *ns*)))
            docstring    (str (first docstring))
            corrected-ns (str/replace nspc #"-options$" "")]
-       `(def ~(with-meta sym {:docstring docstring}) ~(keyword corrected-ns (name sym))))))
+       `(def ~sym ~docstring ~(keyword corrected-ns (name sym))))))
